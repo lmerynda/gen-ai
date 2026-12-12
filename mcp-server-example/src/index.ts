@@ -26,7 +26,7 @@ server.resource(
     async (uri, { name }) => ({
         contents: [{
             uri: uri.href,
-            text: `Hello, ${name}!`
+            text: `Hello, ${decodeURIComponent(String(name))}!`
         }]
     })
 );
@@ -37,7 +37,7 @@ server.resource(
     async (uri, { name }) => ({
         contents: [{
             uri: uri.href,
-            text: `clangd references response: ${JSON.stringify(await getReferences(name))}`
+            text: `clangd references response: ${JSON.stringify(await getReferences(decodeURIComponent(String(name))))}`
         }]
     })
 );
